@@ -136,43 +136,45 @@ export default function Orders({ onError }) {
 
       <div className="card">
         <h2>Orders ({orders.length})</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Customer</th>
-              <th>Items</th>
-              <th>Total</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {orders.map((o) => (
-              <tr key={o.id}>
-                <td>{o.id}</td>
-                <td>#{o.customer_id}</td>
-                <td>
-                  {o.items.map((it) => (
-                    <div key={it.id}>
-                      {it.quantity} × {productName(it.product_id)}
-                    </div>
-                  ))}
-                </td>
-                <td>${Number(o.total_amount).toFixed(2)}</td>
-                <td>
-                  <span className="badge">{o.status}</span>
-                </td>
-              </tr>
-            ))}
-            {orders.length === 0 && (
+        <div className="table-wrap">
+          <table>
+            <thead>
               <tr>
-                <td colSpan="5" className="muted">
-                  No orders yet.
-                </td>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
               </tr>
-            )}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {orders.map((o) => (
+                <tr key={o.id}>
+                  <td data-label="ID">{o.id}</td>
+                  <td data-label="Customer">#{o.customer_id}</td>
+                  <td data-label="Items">
+                    {o.items.map((it) => (
+                      <div key={it.id}>
+                        {it.quantity} × {productName(it.product_id)}
+                      </div>
+                    ))}
+                  </td>
+                  <td data-label="Total">${Number(o.total_amount).toFixed(2)}</td>
+                  <td data-label="Status">
+                    <span className="badge">{o.status}</span>
+                  </td>
+                </tr>
+              ))}
+              {orders.length === 0 && (
+                <tr>
+                  <td colSpan="5" className="muted">
+                    No orders yet.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
     </>
   );

@@ -96,41 +96,43 @@ export default function Products({ onError }) {
 
       <div className="card">
         <h2>Products ({products.length})</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Name</th>
-              <th>SKU</th>
-              <th>Price</th>
-              <th>Stock</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {products.map((p) => (
-              <tr key={p.id}>
-                <td>{p.id}</td>
-                <td>{p.name}</td>
-                <td>{p.sku}</td>
-                <td>${Number(p.price).toFixed(2)}</td>
-                <td>{p.stock}</td>
-                <td>
-                  <button className="link-danger" onClick={() => remove(p.id)}>
-                    Delete
-                  </button>
-                </td>
-              </tr>
-            ))}
-            {products.length === 0 && (
+        <div className="table-wrap">
+          <table>
+            <thead>
               <tr>
-                <td colSpan="6" className="muted">
-                  No products yet.
-                </td>
+                <th>ID</th>
+                <th>Name</th>
+                <th>SKU</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th></th>
               </tr>
-            )}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {products.map((p) => (
+                <tr key={p.id}>
+                  <td data-label="ID">{p.id}</td>
+                  <td data-label="Name">{p.name}</td>
+                  <td data-label="SKU">{p.sku}</td>
+                  <td data-label="Price">${Number(p.price).toFixed(2)}</td>
+                  <td data-label="Stock">{p.stock}</td>
+                  <td>
+                    <button className="link-danger" onClick={() => remove(p.id)}>
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))}
+              {products.length === 0 && (
+                <tr>
+                  <td colSpan="6" className="muted">
+                    No products yet.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
     </>
   );

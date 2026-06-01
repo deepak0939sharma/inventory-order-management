@@ -61,31 +61,33 @@ export default function Customers({ onError }) {
 
       <div className="card">
         <h2>Customers ({customers.length})</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Name</th>
-              <th>Email</th>
-            </tr>
-          </thead>
-          <tbody>
-            {customers.map((c) => (
-              <tr key={c.id}>
-                <td>{c.id}</td>
-                <td>{c.name}</td>
-                <td>{c.email}</td>
-              </tr>
-            ))}
-            {customers.length === 0 && (
+        <div className="table-wrap">
+          <table>
+            <thead>
               <tr>
-                <td colSpan="3" className="muted">
-                  No customers yet.
-                </td>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
               </tr>
-            )}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {customers.map((c) => (
+                <tr key={c.id}>
+                  <td data-label="ID">{c.id}</td>
+                  <td data-label="Name">{c.name}</td>
+                  <td data-label="Email">{c.email}</td>
+                </tr>
+              ))}
+              {customers.length === 0 && (
+                <tr>
+                  <td colSpan="3" className="muted">
+                    No customers yet.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
     </>
   );
