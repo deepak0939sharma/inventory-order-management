@@ -11,6 +11,9 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "postgresql://postgres:postgres@db:5432/inventory"
     # Comma-separated list of allowed CORS origins for the frontend.
     CORS_ORIGINS: str = "http://localhost:5173,http://localhost:3000"
+    # Optional regex matching allowed origins (e.g. all of a project's Vercel
+    # URLs, whose per-deployment subdomains change on every deploy).
+    CORS_ORIGIN_REGEX: str = ""
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 

@@ -18,6 +18,9 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins_list,
+    # Also allow origins matching this regex (covers Vercel's changing
+    # per-deployment subdomains) when CORS_ORIGIN_REGEX is set.
+    allow_origin_regex=settings.CORS_ORIGIN_REGEX or None,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
